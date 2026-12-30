@@ -3,6 +3,7 @@
   "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
   "forwardPorts": [8000],
   "portsAttributes": {"8000":{"label":"Cap Six","onAutoForward":"notify"}},
-  "postStartCommand": "nohup python -m http.server 8000 --bind 127.0.0.1 --directory . >/tmp/cap-six.log 2>&1 </dev/null &"
+  "postStartCommand": "mkdir -p /tmp/capsix-site && cp index.html app.webmanifest sw.js 192.png 512.png /tmp/capsix-site/ && nohup python -m http.server 8000 --bind 127.0.0.1 --directory /tmp/capsix-site >/tmp/cap-six.log 2>&1 </dev/null &"
 }
+
 
